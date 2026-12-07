@@ -1,0 +1,15 @@
+{
+  "name": "save-and-finish-skill",
+  "description": "The save-and-finish skill for Claude Code: log each research session to Obsidian or any Markdown notes folder.",
+  "owner": {
+    "name": "junxi-liu"
+  },
+  "plugins": [
+    {
+      "name": "save-and-finish",
+      "source": "./",
+      "description": "Say \"save and finish\" at the end of a research session and Claude writes a session diary note and updates a progress tracker in your Obsidian vault or any folder of Markdown notes.",
+      "category": "productivity"
+    }
+  ]
+}

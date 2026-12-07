@@ -1,0 +1,11 @@
+{
+  "name": "save-and-finish",
+  "version": "1.0.0",
+  "description": "Say \"save and finish\" at the end of a research session and Claude writes a session diary note and updates a progress tracker in your Obsidian vault or any folder of Markdown notes.",
+  "author": {
+    "name": "junxi-liu"
+  },
+  "homepage": "https://github.com/junxi-liu/save-and-finish-skill",
+  "repository": "https://github.com/junxi-liu/save-and-finish-skill",
+  "keywords": ["obsidian", "notes", "research", "session-log", "markdown"]
+}
