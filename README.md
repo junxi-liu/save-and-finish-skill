@@ -27,15 +27,26 @@ cp -r save-and-finish-skill/skills/save-and-finish ~/.claude/skills/
 
 Other agents that read `SKILL.md` skills can use the same `skills/save-and-finish/` folder. See their docs for where skills go.
 
-## Set your notes root
+## Setup and first run
 
-The skill needs to know which folder holds your project notes. Add a line like this to `~/.claude/CLAUDE.md`:
+There is no init command. The only setting is the **notes root**, the folder that holds one subfolder per research project. Add a line like this to `~/.claude/CLAUDE.md`:
 
 ```
 save-and-finish notes root: ~/Notes/Research/
 ```
 
-If you skip this, Claude asks for the path the first time and offers to add the line for you. If you work on more than one OS, give one path per OS on that line and Claude picks the right one.
+If you work on more than one OS, give one path per OS on that line and Claude picks the right one.
+
+The first time you say "save and finish" in a project, the skill sets up only what is missing:
+
+| Missing | What happens |
+| --- | --- |
+| The notes root line | Claude asks for the path, then offers to add the line to `~/.claude/CLAUDE.md`. It adds it only if you agree. |
+| A folder for this project under the notes root | Claude asks before creating `<notes root>/<Project Name>/`. |
+| `Agent Diary/` inside the project folder | Created without asking. |
+| `Progress Tracker.md` inside the project folder | Created without asking. |
+
+It doesn't create or change anything else, and it never writes into your code project.
 
 ## What it writes
 
@@ -50,29 +61,7 @@ If you skip this, Claude asks for the path the first time and offers to add the 
 
 - Every session gets its own diary note, even several on one day.
 - `Progress Tracker.md` has one entry per day, newest first, combining that day's sessions.
-- The project folder can have a different name from your code folder (`CropYields` → `Crop Yields`). Claude lists the folders to find the match and asks before creating a new project folder. `Agent Diary/` and `Progress Tracker.md` are created on first use.
-
-## Using it with Obsidian
-
-- A vault is just a folder. Point the notes root at the folder inside your vault where you keep projects, for example `<vault>/Research/`. To find a vault's path, right-click any note and choose *Reveal in Finder* (or *Show in system explorer*).
-- iCloud-synced vaults are here:
-  - macOS: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/<Vault>/`
-  - Windows: `%USERPROFILE%\iCloudDrive\iCloud~md~obsidian\<Vault>\`
-- Notes appear in Obsidian as soon as Claude writes them. Obsidian shows the file name as the title, so the diary notes have no `# H1` heading (it would show the title twice).
-- Your vault is outside your code project, so Claude Code asks before reading or writing there. To stop the prompts, allow the notes root in `~/.claude/settings.json`:
-
-  ```json
-  {
-    "permissions": {
-      "allow": [
-        "Read(~/Notes/Research/**)",
-        "Edit(~/Notes/Research/**)"
-      ]
-    }
-  }
-  ```
-
-- To pick up later, start a new chat with something like *"Read the latest Agent Diary note for Crop Yields and continue from there."*
+- The project folder can have a different name from your code folder (`CropYields` → `Crop Yields`). Claude lists the folders under the notes root to find the match.
 
 ## Other Markdown tools
 
