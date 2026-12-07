@@ -1,6 +1,6 @@
 {
   "name": "save-and-finish",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Say \"save and finish\" at the end of a research session and Claude writes a session diary note and updates a progress tracker in your Obsidian vault or any folder of Markdown notes.",
   "author": {
     "name": "junxi-liu"

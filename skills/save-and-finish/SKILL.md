@@ -11,7 +11,7 @@ Triggered by the user saying **"save and finish"** (or close variants like "save
 
 All project folders live under one **notes root** that the user chooses (for example `<vault>/Research/` inside an Obsidian vault). To find it:
 
-1. Look in the user's `CLAUDE.md` files (the global `~/.claude/CLAUDE.md`, then the project's) for a line like `save-and-finish notes root: <path>`. If the line gives one path per operating system, use the one for the current OS.
+1. Look in the user's `CLAUDE.md` files for a line like `save-and-finish notes root: <path>`. A line in the project's `CLAUDE.md` takes precedence over one in the global `~/.claude/CLAUDE.md`. If there is one line per operating system (e.g. `save-and-finish notes root (macOS): <path>`), use the one for the current OS.
 2. If no such line exists, ask the user for the path, then offer to add the line to `~/.claude/CLAUDE.md` so future sessions find it.
 
 Each project has its own folder, `<notes root>/<Project Name>/`. `<Project Name>` is the human-readable name of the research project, which **may not match the working-directory name** (e.g., working dir `CropYields` → notes folder `Crop Yields`). List the contents of the notes root to find the matching folder rather than guessing. If no matching folder exists, ask the user before creating one.
